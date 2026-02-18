@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Chem Platform – Student</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1320">
+<style>
+:root{--bg:#0b1320;--card:#111a2c;--muted:#8aa0c8;--txt:#e9f0ff;--border:rgba(255,255,255,.08);--accent:#53a1ff;--ok:#2bd576;--bad:#ff4d4d;--warn:#ffcc66}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:0;background:linear-gradient(180deg,#070d18,#0b1320);color:var(--txt)}
+header{position:sticky;top:0;background:rgba(11,19,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 14px;display:flex;gap:10px;align-items:center}
+.brand b{font-size:14px} .brand span{font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+button,select,textarea{background:transparent;border:1px solid var(--border);color:var(--txt);padding:10px 12px;border-radius:12px}
+button{cursor:pointer} button.primary{background:rgba(83,161,255,.15);border-color:rgba(83,161,255,.35)}
+main{padding:14px;max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(17,26,44,.85);border:1px solid var(--border);border-radius:16px;padding:14px}
+.nav a{display:block;padding:10px 12px;border-radius:12px;color:var(--txt);text-decoration:none;border:1px solid transparent}
+.nav a.active{background:rgba(83,161,255,.12);border-color:rgba(83,161,255,.25)}
+.hidden{display:none} .muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:700px){.kpi{grid-template-columns:1fr}}
+.kpi .box{border:1px solid var(--border);border-radius:16px;padding:12px}
+.qcard{border:1px solid var(--border);border-radius:16px;padding:12px;margin-top:12px}
+.chatlog{border:1px solid var(--border);border-radius:16px;padding:12px;max-height:360px;overflow:auto}
+.msg{padding:10px;border-radius:14px;margin:8px 0;border:1px solid var(--border)}
+.msg.user{background:rgba(83,161,255,.10)} .msg.ai{background:rgba(255,255,255,.04)}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
+
+
+/* ============================
+   Vibrant UI Theme (AMMAR+/i\-CADEMY)
+   ============================ */
+:root{
+  --bg1:#0b1020;
+  --bg2:#0b2a3a;
+  --card:#0f172a;
+  --card2:#0b1226;
+  --stroke: rgba(255,255,255,.10);
+  --text:#e5e7eb;
+  --muted: rgba(229,231,235,.72);
+  --accent:#22c55e;
+  --accent2:#60a5fa;
+  --accent3:#a78bfa;
+}
+
+body{
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(96,165,250,.20), transparent 55%),
+              radial-gradient(1000px 700px at 80% 20%, rgba(167,139,250,.20), transparent 55%),
+              radial-gradient(900px 600px at 50% 90%, rgba(34,197,94,.16), transparent 60%),
+              linear-gradient(160deg, var(--bg1), var(--bg2));
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* animated background blobs */
+.bg-blob{
+  position: fixed;
+  inset: -20% -20% auto auto;
+  width: 520px;
+  height: 520px;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: .38;
+  background: conic-gradient(from 180deg, rgba(34,197,94,.65), rgba(96,165,250,.65), rgba(167,139,250,.65), rgba(34,197,94,.65));
+  animation: blobMove 16s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg-blob.two{
+  inset: auto auto -25% -15%;
+  width: 620px;
+  height: 620px;
+  opacity: .25;
+  animation-duration: 22s;
+}
+@keyframes blobMove{
+  0%,100%{ transform: translate(0,0) scale(1); }
+  50%{ transform: translate(-80px, 60px) scale(1.08); }
+}
+
+.container{ position: relative; z-index: 1; }
+
+header{
+  background: rgba(15,23,42,.55);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 14px 14px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.25);
+}
+
+.brand{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.logo-wrap{
+  position: relative;
+  width: 92px;
+  height: 54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo{
+  position: relative;
+  border-radius: 14px;
+  padding: 10px 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(135deg, rgba(34,197,94,.22), rgba(96,165,250,.18));
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  overflow:hidden;
+}
+.logo:before{
+  content:"";
+  position:absolute;
+  inset:-40% -80%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+  transform: rotate(18deg);
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%{ transform: translateX(-60%) rotate(18deg); opacity: 0; }
+  35%{ opacity: .9; }
+  60%{ opacity: .25; }
+  100%{ transform: translateX(60%) rotate(18deg); opacity: 0; }
+}
+
+.logo-text{
+  position: relative;
+  display:block;
+  font-weight: 900;
+  letter-spacing: .2px;
+  font-size: 13px;
+  line-height: 1;
+  color: #f8fafc;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+  animation: floaty 4.6s ease-in-out infinite;
+  white-space: nowrap;
+}
+@keyframes floaty{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-2px); }
+}
+.logo-glow{
+  position:absolute;
+  inset:-10px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 30% 30%, rgba(34,197,94,.25), transparent 55%),
+              radial-gradient(circle at 70% 50%, rgba(96,165,250,.25), transparent 55%);
+  filter: blur(12px);
+  opacity: .85;
+  animation: glowPulse 3.8s ease-in-out infinite;
+  pointer-events:none;
+  z-index:-1;
+}
+@keyframes glowPulse{
+  0%,100%{ opacity:.55; transform: scale(1); }
+  50%{ opacity:.9; transform: scale(1.03); }
+}
+
+.brand-meta b{ font-size: 15px; }
+.muted{ color: var(--muted); }
+
+nav a{
+  border-radius: 999px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(15,23,42,.35);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+nav a:hover{
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.22);
+  background: rgba(15,23,42,.55);
+}
+nav a.active{
+  background: linear-gradient(90deg, rgba(34,197,94,.28), rgba(96,165,250,.22));
+  border-color: rgba(255,255,255,.25);
+  box-shadow: 0 10px 24px rgba(0,0,0,.20);
+}
+
+.card{
+  background: rgba(15,23,42,.55);
+  border: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: 0 14px 42px rgba(0,0,0,.18);
+}
+.btn{
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(2,6,23,.40);
+  color: var(--text);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.22);
+  background: rgba(2,6,23,.55);
+}
+.btn.primary{
+  background: linear-gradient(90deg, rgba(34,197,94,.85), rgba(96,165,250,.75));
+  color: #06131a;
+  border-color: rgba(255,255,255,.18);
+}
+.btn.primary:hover{
+  background: linear-gradient(90deg, rgba(34,197,94,.92), rgba(96,165,250,.82));
+}
+
+.pill{
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+/* make inputs nicer */
+input, select, textarea{
+  border-radius: 14px;
+  background: rgba(2,6,23,.35);
+  border: 1px solid rgba(255,255,255,.10);
+  color: var(--text);
+}
+input:focus, select:focus, textarea:focus{
+  outline: none;
+  border-color: rgba(96,165,250,.55);
+  box-shadow: 0 0 0 4px rgba(96,165,250,.18);
+}
+
+/* small entry animation */
+.view-enter{
+  animation: enter .18s ease-out;
+}
+@keyframes enter{
+  from{ opacity:0; transform: translateY(6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+details summary{cursor:pointer;font-weight:700}
+
+.wm{
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  opacity:.12; mix-blend-mode:overlay;
+  background-image:
+    repeating-linear-gradient(-25deg, rgba(255,255,255,.55) 0, rgba(255,255,255,.55) 1px, transparent 1px, transparent 28px);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; letter-spacing:1px; text-transform:none;
+  transform:translateZ(0);
+  animation: wmFloat 9s ease-in-out infinite;
+}
+.wm::before{
+  content: attr(data-text);
+  position:absolute;
+  font-size: clamp(18px, 3vw, 34px);
+  transform: rotate(-12deg);
+  padding: 18px 26px;
+  border-radius: 16px;
+  background: rgba(0,0,0,.18);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+@keyframes wmFloat{
+  0%{transform:translateY(0) rotate(0.2deg)}
+  50%{transform:translateY(-10px) rotate(-0.2deg)}
+  100%{transform:translateY(0) rotate(0.2deg)}
+}
+.blurShield{
+  position:fixed; inset:0; z-index:10000;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.55);
+  backdrop-filter: blur(8px);
+}
+
+
+.prose{
+  font-size: 14px;
+}
+.prose h3{ margin: 10px 0 6px; }
+
+</style>
+</head>
+<body>
+  <div id="wm" class="wm" aria-hidden="true"></div>
+  </div>
+  <div class="bg-blob"></div>
+  <div class="bg-blob two"></div>
+<header>
+  <div class="brand"><b id="t_title">منصة الكيمياء – السادس العلمي</b><span id="t_sub">نسخة ويب – جهاز واحد – سنة</span></div>
+  <div class="spacer"></div>
+  <div class="row">
+    <select id="gradeSel"><option value="g6">السادس العلمي</option><option value="g5">الخامس العلمي</option><option value="g4">الرابع العلمي</option></select><select id="langSel"><option value="ar">العربية</option><option value="en">English</option></select>
+    <button id="installBtn" class="primary">Install</button>
+  </div>
+</header>
+
+<main>
+  <div id="licenseBanner" class="card hidden">
+    <div class="row" style="justify-content:space-between">
+      <div><b id="t_license_title">التفعيل مطلوب</b><div id="t_license_desc" class="muted" style="margin-top:6px">افتح رابط التفعيل الذي وصلك من المشرف.</div></div>
+      <span id="licenseStatus" class="badge" style="color:var(--warn)">Not activated</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <aside class="card nav">
+      <a href="#home" data-view="home" class="active" id="nav_home">الرئيسية</a>
+      <a href="#bank" data-view="bank" id="nav_bank">أسئلة</a>
+            <a href="#practice" data-view="practice" id="nav_practice">تمارين تفاعلية</a>
+      <a href="#files" data-view="files" id="nav_files">ملفات</a>
+<a href="#weekly" data-view="weekly" id="nav_weekly">اختبارات أسبوعية</a>
+      <a href="#chat" data-view="chat" id="nav_chat">اسأل</a>
+            <a href="#ai" data-view="ai" id="nav_ai">ذكاء صناعي</a>
+<a href="#report" data-view="report" id="nav_report">تقرير</a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+      <div class="muted" style="font-size:12px">
+        <div>• Offline/PWA</div><div>• No API</div><div>• Local curriculum + bank</div>
+      </div>
+    </aside>
+
+    <section class="card">
+      <div id="view_home">
+        <div class="kpi">
+          <div class="box"><div class="muted">Activation</div><div style="margin-top:6px"><b id="kpi_activation">—</b></div><div class="muted" style="margin-top:6px" id="kpi_expiry">—</div></div>
+          <div class="box"><div class="muted">Week</div><div style="margin-top:6px"><b id="kpi_week">—</b></div><div class="muted" style="margin-top:6px" id="kpi_window">—</div></div>
+          <div class="box"><div class="muted">Last score</div><div style="margin-top:6px"><b id="kpi_last">—</b></div><div class="muted" style="margin-top:6px" id="kpi_weak">—</div></div>
+        </div>
+        <div class="qcard"><b>Quick</b><div class="muted" style="margin-top:8px">ابدأ من اختبارات أسبوعية.</div></div>
+      </div>
+
+      <div id="view_bank" class="hidden">
+        <b>Bank</b>
+        <div class="qcard">
+          <div class="row">
+            <select id="bankChapterSel"></select>
+            <select id="bankTopicSel"></select>
+            <button id="bankSearch" class="primary">Search</button><button id="bankGen" class="btn">Generate</button>
+          </div>
+          <div id="bankResults" class="muted" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div id="view_weekly" class="hidden">
+        <b>Weekly</b>
+        <div class="qcard">
+          <div class="row" style="justify-content:space-between">
+            <div><span class="pill" id="weeklyLabel">—</span><div class="muted" style="margin-top:6px" id="weeklyInfo">—</div></div>
+            <div class="row"><button id="startQuiz" class="primary">Start</button><button id="resetQuiz">Reset</button></div>
+          </div>
+          <div id="quizBox" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="view_chat" class="hidden">
+        <b>Ask</b>
+        <div class="qcard">
+          <div class="chatlog" id="chatLog"></div>
+          <div class="row" style="margin-top:10px"><textarea id="chatInput" placeholder="اكتب سؤالك..."></textarea></div>
+          <div class="row" style="margin-top:10px;justify-content:space-between">
+            <div class="muted">بحث محلي فقط.</div>
+            <button id="chatSend" class="primary">Send</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="view_practice" class="hidden">
+        <h2 id="t_practice_title">تمارين تفاعلية</h2>
+        <div class="row" style="gap:10px;flex-wrap:wrap">
+          <label class="muted" id="t_practice_source">المصدر</label>
+          <select id="practiceSource">
+            <option value="book">أسئلة الكتاب (Open)</option>
+          </select>
+          <label class="muted" id="t_practice_page">صفحة</label>
+          <select id="practicePage"><option value="all">الكل</option></select>
+          <button class="btn" id="practiceStartBtn">ابدأ جلسة</button>
+          <button class="btn" id="practiceNextBtn" disabled>التالي</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="muted" id="practiceMeta">—</div>
+          <div style="margin-top:10px;white-space:pre-wrap" id="practicePrompt">اختر صفحة ثم ابدأ جلسة.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <label class="muted" id="t_practice_answer">إجابتك</label>
+          <textarea id="practiceAnswer" rows="6" style="width:100%;margin-top:6px" placeholder="اكتب حلّك هنا..."></textarea>
+          <div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn primary" id="practiceCheckBtn" disabled>قيّم إجابتي</button>
+            <div class="pill" id="practiceScore">—</div>
+          </div>
+          <div class="muted" id="practiceFeedback" style="margin-top:8px"></div>
+          <details style="margin-top:10px">
+            <summary id="t_practice_model">نموذج الإجابة (للمراجعة)</summary>
+            <div style="margin-top:8px;white-space:pre-wrap" id="practiceModel"></div>
+          </details>
+        </div>
+      </div>
+
+
+      <div id="view_ai" class="hidden">
+        <h2 id="t_ai_title">الذكاء الصناعي</h2>
+        <div class="card">
+          <div class="muted" id="t_ai_note">
+            هذه الميزة اختيارية. إذا وضعت مفتاح API، تستطيع سؤال المنصة أثناء الشرح أو حل مسائل صعبة. المفتاح يُحفظ محليًا على جهاز الطالب فقط.
+          </div>
+          <div class="card" style="margin-top:12px">
+            <div style="font-weight:700;margin-bottom:6px" id="t_ai_getkey">كيف يحصل الطالب على مفتاح؟</div>
+            <ol class="muted" style="margin:0;padding-inline-start:18px">
+              <li>ينشئ حساب في OpenAI Platform.</li>
+              <li>يفتح صفحة مفاتيح الـAPI ويولد مفتاح جديد.</li>
+              <li>يلصق المفتاح هنا ويضغط "حفظ".</li>
+              <li>نصيحة: لا يشارك المفتاح مع أحد.</li>
+            </ol>
+            <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px">
+              <a class="btn" href="https://platform.openai.com/settings/profile?tab=api-keys" target="_blank" rel="noopener">صفحة مفاتيح OpenAI</a>
+              <a class="btn" href="https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key" target="_blank" rel="noopener">دليل: أين أجد المفتاح؟</a>
+              <a class="btn" href="https://developers.openai.com/api/reference/overview/" target="_blank" rel="noopener">التوثيق: المصادقة</a>
+            </div>
+          </div>
+
+          <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px">
+            <label class="muted" id="t_ai_provider">المزوّد</label>
+            <select id="aiProvider">
+              <option value="none">بدون</option>
+              <option value="openai">OpenAI (ChatGPT)</option>
+              <option value="openai_compat">OpenAI-Compatible</option>
+            </select>
+
+            <label class="muted" id="t_ai_endpoint">Endpoint</label>
+            <input id="aiEndpoint" type="text" placeholder="https://api.openai.com/v1/chat/completions" style="min-width:320px" />
+
+            <label class="muted" id="t_ai_model">Model</label>
+            <input id="aiModel" type="text" placeholder="gpt-4o-mini" style="min-width:220px" />
+
+            <label class="muted" id="t_ai_key">API Key</label>
+            <input id="aiKey" type="password" placeholder="sk-..." style="min-width:260px" />
+            <button class="btn primary" id="aiSaveBtn">حفظ</button>
+            <button class="btn" id="aiClearBtn">مسح</button>
+          </div>
+
+          <details style="margin-top:12px">
+            <summary id="t_ai_security">مهم: الأمان</summary>
+            <div class="muted" style="margin-top:8px">
+              وضع المفتاح داخل المتصفح يعني أنه قد ينكشف لطالب خبير. للحماية الكاملة استخدم Proxy على سيرفرك.
+            </div>
+          </details>
+        </div>
+      </div>
+
+
+      <div id="view_files" class="hidden">
+        <h2 id="t_files_title">ملفات الطالب</h2>
+        <div class="card">
+          <div class="muted" id="t_files_note">
+            هنا يمكن للطالب اختيار ملفات PDF أو Word أو صور من جهازه. الملفات تُحفظ محليًا داخل المتصفح (على نفس الجهاز) ولا تُرفع إلى سيرفر.
+          </div>
+          <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px">
+            <input id="filePicker" type="file" multiple
+              accept=".pdf,.docx,.doc,.png,.jpg,.jpeg,.webp,.gif,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <button class="btn primary" id="filesAddBtn">إضافة</button>
+            <button class="btn" id="filesClearBtn">مسح الكل</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+            <div class="pill" id="filesCount">0 ملفات</div>
+            <button class="btn" id="filesExportMetaBtn">تصدير قائمة الملفات</button>
+          </div>
+          <div style="margin-top:10px" id="filesList"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div style="font-weight:700" id="t_files_preview">المعاينة</div>
+          <div class="muted" id="filesPreviewMeta" style="margin-top:6px">—</div>
+          <div id="filesPreview" style="margin-top:10px"></div>
+          <details style="margin-top:10px">
+            <summary id="t_files_text">نص مستخرج (للذكاء الصناعي)</summary>
+            <textarea id="filesExtractedText" rows="10" style="width:100%;margin-top:8px" placeholder="—"></textarea>
+            <div id="ocrControls" class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
+              <div class="muted">OCR للـPDF:</div>
+              <label class="muted">من صفحة</label>
+              <input id="ocrFrom" type="number" min="1" value="1" style="width:90px" />
+              <label class="muted">إلى صفحة</label>
+              <input id="ocrTo" type="number" min="1" value="3" style="width:90px" />
+              <label class="muted">اللغة</label>
+              <select id="ocrLang">
+                <option value="ara+eng" selected>عربي + إنكليزي</option>
+                <option value="ara">عربي</option>
+                <option value="eng">English</option>
+              </select>
+              <button class="btn" id="ocrAllBtn" type="button">OCR كل الصفحات</button>
+            </div>
+            <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn" id="filesExtractBtn" disabled>استخراج نص</button>
+              <button class="btn" id="filesOCRBtn" disabled>OCR للصورة/السكان</button>
+              <button class="btn primary" id="filesAskAIBtn" disabled>اسأل الذكاء الصناعي عن الملف</button>
+              <button class="btn" id="filesCopyTextBtn" disabled>نسخ النص</button>
+            </div>
+            <div id="ocrProgressWrap" class="hidden" style="margin-top:10px">
+              <div class="muted" id="ocrProgressText">—</div>
+              <div style="height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:6px">
+                <div id="ocrProgressBar" style="height:10px;width:0%;background:#111827"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+
+      <div id="view_guide" class="hidden">
+        <h2 id="t_guide_title">دليل استخدام المنصّة</h2>
+
+        <div class="card">
+          <div class="muted" id="t_guide_intro">
+            هذا الدليل يشرح كل أقسام المنصّة خطوة بخطوة. يمكنك اختيار المرحلة: الرابع/الخامس/السادس العلمي من أعلى الصفحة. المنصّة تعمل على الكمبيوتر والموبايل. أغلب البيانات تُحفظ محليًا على جهاز الطالب.
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details open>
+            <summary id="t_guide_start">1) البدء السريع</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_start_body">
+              <ol style="margin:0;padding-inline-start:18px">
+                <li>افتح رابط المنصّة من المتصفح (Chrome أفضل).</li>
+                <li>اختر اللغة من أعلى الصفحة (عربي/English).</li>
+                <li>ابدأ من قسم “أسئلة” لحل أسئلة الكتاب، أو “تمارين تفاعلية” للتدريب.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_book">2) قسم أسئلة الكتاب (MCQ)</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_book_body">
+              <ul style="margin:0;padding-inline-start:18px">
+                <li>اختر الفصل/الموضوع ثم ابدأ الحل.</li>
+                <li>بعد اختيار الإجابة ستظهر التغذية الراجعة والتفسير (إن وُجد).</li>
+                <li>إذا كان هناك حل من دليل المدرّس مرتبط بالسؤال، يظهر لك ضمن الشرح.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_practice">3) تمارين تفاعلية</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_practice_body">
+              <ul style="margin:0;padding-inline-start:18px">
+                <li>التمارين تعطيك تدريب سريع بأسلوب وزاري.</li>
+                <li>استخدم زر “اسأل الذكاء الصناعي” للحصول على شرح خطوة بخطوة (اختياري).</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_weekly">4) الاختبارات الأسبوعية</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_weekly_body">
+              <ul style="margin:0;padding-inline-start:18px">
+                <li>الاختبار داخل المنصّة فقط (اختيارات متعددة).</li>
+                <li>بعد الإكمال تحصل على درجة وتقرير نقاط ضعف واقتراح تحسين.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_files">5) ملفات الطالب (PDF/Word/صور + OCR)</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_files_body">
+              <ul style="margin:0;padding-inline-start:18px">
+                <li>اذهب إلى “ملفات” ثم اختر PDF أو Word أو صورة واضغط “إضافة”.</li>
+                <li>لـPDF/DOCX: اضغط “استخراج نص”.</li>
+                <li>للصور أو PDF سكان: اضغط “OCR” أو “OCR كل الصفحات”.</li>
+                <li>بعد ظهور النص يمكنك “اسأل الذكاء الصناعي عن الملف”.</li>
+              </ul>
+              <div style="margin-top:8px">
+                <span class="pill">ملاحظة</span>
+                <span class="muted" id="t_guide_files_note">
+                  OCR قد يأخذ وقت خصوصًا للملفات الكبيرة. يفضّل تحديد نطاق صفحات إذا كان PDF طويل جدًا.
+                </span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_ai">6) الذكاء الصناعي (اختياري – كل طالب بمفتاحه)</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_ai_body">
+              <ol style="margin:0;padding-inline-start:18px">
+                <li>اذهب إلى “ذكاء صناعي”.</li>
+                <li>اختر OpenAI وأدخل API Key ثم اضغط “حفظ”.</li>
+                <li>بعدها استخدم “اسأل” أو أزرار “اسأل الذكاء الصناعي” داخل التمارين والملفات.</li>
+              </ol>
+              <div class="muted" style="margin-top:8px" id="t_guide_ai_privacy">
+                المفتاح يُحفظ على جهاز الطالب فقط. لا تشارك المفتاح مع أي شخص.
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_troubleshoot">7) حل المشاكل الشائعة</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_troubleshoot_body">
+              <ul style="margin:0;padding-inline-start:18px">
+                <li>إذا لم تعمل بعض الميزات على الموبايل: افتح الرابط عبر Chrome، وحدّث الصفحة.</li>
+                <li>إذا لم يعمل استخراج PDF: تأكد من وجود إنترنت لأن المكتبات تُحمّل عند الحاجة.</li>
+                <li>إذا كان PDF “صورة” وليس نص: استخدم OCR.</li>
+                <li>إذا لم يعمل الذكاء الصناعي: تأكد من إدخال API Key صحيح وتفعيل المزود.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <details>
+            <summary id="t_guide_data">8) أين تُحفظ البيانات؟</summary>
+            <div class="muted" style="margin-top:10px" id="t_guide_data_body">
+              <ul style="margin:0;padding-inline-start:18px">
+                <li>درجات الطالب وتقدّمه تُحفظ محليًا على نفس الجهاز والمتصفح.</li>
+                <li>ملفات الطالب تُحفظ محليًا داخل المتصفح (IndexedDB).</li>
+                <li>تغيير الجهاز أو حذف بيانات المتصفح قد يمسح التقدم والملفات.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+      </div>
+
+
+      <div id="view_lessons" class="hidden">
+        <h2 id="t_lessons_title">شرح الفصول والمواضيع</h2>
+
+        <div class="row" style="gap:12px;align-items:stretch;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:280px">
+            <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+              <b id="t_lessons_pick">اختر الفصل والموضوع</b>
+              <span class="pill" id="lessonsGradePill">—</span>
+            </div>
+            <div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap">
+              <select id="lesChapterSel" style="min-width:220px"></select>
+              <select id="lesTopicSel" style="min-width:220px"></select>
+            </div>
+
+            <div class="row" style="gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
+              <button class="btn primary" id="lesStartBtn">ابدأ الشرح</button>
+              <button class="btn" id="lesPauseBtn">إيقاف مؤقت</button>
+              <button class="btn" id="lesResumeBtn">تابع</button>
+              <button class="btn" id="lesGenBtn">توليد شرح أقوى (AI)</button>
+            </div>
+
+            <div class="muted" style="margin-top:10px" id="t_lessons_hint">
+              الشرح يعرض تدريجيًا مثل شرح المدرس. يمكنك إيقافه في أي لحظة وطرح سؤال داخل الدردشة.
+            </div>
+
+            <div class="row" style="gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
+              <label class="muted" id="t_lessons_speed">سرعة الشرح</label>
+              <input id="lesSpeed" type="range" min="10" max="80" value="28"/>
+              <span class="pill" id="lesSpeedVal">—</span>
+            </div>
+          </div>
+
+          <div class="card" style="flex:2;min-width:320px">
+            <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+              <b id="lesTopicTitle">—</b>
+              <span class="pill" id="lesStatus">جاهز</span>
+            </div>
+            <div id="lesContent" class="prose" style="margin-top:10px;white-space:pre-wrap;line-height:1.75"></div>
+            <div id="lesDiagram" style="margin-top:12px"></div>
+<div id="lesBookRef" class="muted" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card" style="flex:1;min-width:280px">
+            <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+              <b id="t_lessons_chat">اسأل أثناء الشرح</b>
+              <span class="pill" id="lesAIState">AI: OFF</span>
+            </div>
+            <div class="muted" style="margin-top:8px" id="t_lessons_chat_hint">
+              اكتب سؤالك (مثل: لماذا أصبحت هذه المعادلة هكذا؟) وسيجيبك الذكاء الصناعي إذا أضفت مفتاحك من قسم “ذكاء صناعي”.
+            </div>
+
+            <div id="lesChatLog" style="margin-top:10px;max-height:360px;overflow:auto"></div>
+
+            <div class="row" style="gap:10px;margin-top:10px;align-items:flex-start;flex-wrap:wrap">
+              <textarea id="lesChatBox" rows="3" placeholder="اكتب سؤالك هنا..." style="flex:1;min-width:220px"></textarea>
+              <button class="btn primary" id="lesAskBtn">اسأل</button>
+            </div>
+
+            <div class="muted" style="margin-top:8px" id="t_lessons_chat_note">
+              نصيحة: اسأل عن خطوة واحدة فقط، وسيعطيك جواب مختصر + مثال من الحياة اليومية.
+            </div>
+          </div>
+        </div>
+      </div>
+
+<div id="view_report" class="hidden">
+        <b>Report</b>
+        <div class="qcard">
+          <div class="row"><button id="exportJson" class="primary">Export JSON</button><button id="clearData">Clear</button></div>
+          <pre id="exportBox" class="qcard hidden" style="overflow:auto"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>window.__PUB_DER_B64__ = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE6+1lEfKbreDGEqhsln7h0cAKiFLYzqu7MMC/1Zvih4g48wkahnlDxpsheRe56HNgaTWuL4Bz5frLkwtLXX6G+w==";</script>
+<script src="app.js?v=20260219"></script>
+
+  <!-- Libraries for local text extraction (loaded via CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.js"></script>
+  <script>
+    // PDF.js worker (CDN)
+    if(window.pdfjsLib){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.js";
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+
+
+  <!-- OCR (Tesseract.js) for scanned images/PDF pages -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
+
+
+<div id="fatalBox" class="hidden" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px)">
+  <div style="max-width:820px;width:100%;background:rgba(12,18,40,.92);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px 18px 14px;box-shadow:0 18px 60px rgba(0,0,0,.55)">
+    <div style="font-weight:800;font-size:18px" id="fatalTitle">Error</div>
+    <div class="muted" style="margin-top:8px;white-space:pre-wrap;line-height:1.6" id="fatalMsg"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn primary" id="fatalReload">Reload</button>
+      <button class="btn" id="fatalCopy">Copy details</button>
+      <a class="btn" id="fatalOpenData" target="_blank" rel="noopener">Open /data/</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

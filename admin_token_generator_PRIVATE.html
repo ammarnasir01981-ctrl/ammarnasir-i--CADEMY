@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Token Generator (KEEP PRIVATE)</title>
+<style>
+:root{--bg:#0b1320;--card:#111a2c;--muted:#8aa0c8;--txt:#e9f0ff;--border:rgba(255,255,255,.08);--accent:#53a1ff}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:0;background:linear-gradient(180deg,#070d18,#0b1320);color:var(--txt)}
+main{padding:14px;max-width:900px;margin:0 auto}
+.card{background:rgba(17,26,44,.85);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:12px}
+input,button{background:transparent;border:1px solid var(--border);color:var(--txt);padding:10px 12px;border-radius:12px;width:100%}
+button{cursor:pointer;background:rgba(83,161,255,.15);border-color:rgba(83,161,255,.35)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.row{grid-template-columns:1fr}}
+.muted{color:var(--muted);font-size:12px}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<main>
+<h2>مولّد روابط التفعيل (احتفظ به لديك فقط)</h2>
+<div class="card"><div class="muted">لا ترفع هذا الملف للإنترنت ولا ترسله للطلاب.</div></div>
+
+<div class="card row">
+  <div><label>Student ID</label><input id="sid" value="2001"></div>
+  <div><label>Duration (days)</label><input id="days" value="365"></div>
+  <div><label>Max resets/month</label><input id="resets" value="3"></div>
+  <div><label>App base URL</label><input id="base" value="https://YOUR-SITE.example/"></div>
+</div>
+
+<div class="card">
+  <button id="gen">Generate Activation Link</button>
+  <div class="muted" style="margin-top:10px">سيتم إنشاء رابط يحتوي توكن موقّع رقمياً.</div>
+  <pre id="out" class="card"></pre>
+</div>
+
+<script>
+const privDerB64 = "MHcCAQEEIDj3cIVTBA+Mu9P0UU/5IuH1XAQR8ibmMyKfVI/zT+hboAoGCCqGSM49AwEHoUQDQgAE6+1lEfKbreDGEqhsln7h0cAKiFLYzqu7MMC/1Zvih4g48wkahnlDxpsheRe56HNgaTWuL4Bz5frLkwtLXX6G+w==";
+function b64ToBuf(b64){
+  const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return bytes.buffer;
+}
+async function importPrivateKey(){
+  return crypto.subtle.importKey("pkcs8", b64ToBuf(privDerB64), { name:"ECDSA", namedCurve:"P-256" }, false, ["sign"]);
+}
+function toB64Url(bytes){
+  let str=""; bytes.forEach(b=>str+=String.fromCharCode(b));
+  return btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function enc(obj){
+  const json = JSON.stringify(obj);
+  return toB64Url(new TextEncoder().encode(json));
+}
+function nowSec(){ return Math.floor(Date.now()/1000); }
+async function signJWS(payloadObj){
+  const header={alg:"ES256", typ:"JWT"};
+  const h=enc(header), p=enc(payloadObj);
+  const data=new TextEncoder().encode(h+"."+p);
+  const key=await importPrivateKey();
+  const sig=await crypto.subtle.sign({name:"ECDSA", hash:"SHA-256"}, key, data);
+  return h+"."+p+"."+toB64Url(new Uint8Array(sig));
+}
+document.getElementById("gen").onclick = async ()=>{
+  const sid = document.getElementById("sid").value.trim();
+  const days = parseInt(document.getElementById("days").value.trim(),10) || 365;
+  const resets = parseInt(document.getElementById("resets").value.trim(),10) || 3;
+  const base = document.getElementById("base").value.trim();
+  const payload = { sub:sid, iat: nowSec(), dur_days: days, max_resets_month: resets, ver: 1 };
+  const token = await signJWS(payload);
+  const link = base.replace(/\s+/g,'') + "#token=" + encodeURIComponent(token);
+  document.getElementById("out").textContent = link;
+};
+</script>
+</main>
+</body>
+</html>
